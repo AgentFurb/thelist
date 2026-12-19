@@ -1,47 +1,82 @@
 @import "tailwindcss";
-
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
+  themes: false;
 }
 
-/* LIGHT THEME */
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
+  prefersdark: false;
   color-scheme: light;
 
   --color-base-100: #ffffff;
-  --color-base-200: #f8f7ff;
-  --color-base-300: #e9e5f5;
-  --color-base-content: #21172f;
+  --color-base-200: #f7f2ff;
+  --color-base-300: #e9ddfa;
+  --color-base-content: #281739;
 
-  --color-primary: #8b5cf6;
+  --color-primary: #713bd2;
   --color-primary-content: #ffffff;
-
-  --color-secondary: #a78bfa;
-  --color-secondary-content: #21172f;
-
-  --color-accent: #ec4899;
+  --color-secondary: #9e69d5;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d35caa;
   --color-accent-content: #ffffff;
+  --color-neutral: #352445;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #168052;
+  --color-success-content: #ffffff;
+  --color-warning: #9b5900;
+  --color-warning-content: #ffffff;
+  --color-error: #c52f51;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 1rem;
+  --radius-field: .75rem;
+  --radius-box: 1.25rem;
+  --size-selector: .25rem;
+  --size-field: .25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
-/* DARK THEME */
 @plugin "daisyui/theme" {
   name: "dark";
+  default: false;
   prefersdark: true;
   color-scheme: dark;
 
-  --color-base-100: #17141f;
-  --color-base-200: #0d0b14;
-  --color-base-300: #302a3c;
-  --color-base-content: #f5f2fb;
+  --color-base-100: #130c20;
+  --color-base-200: #20132f;
+  --color-base-300: #352044;
+  --color-base-content: #f5edff;
 
-  --color-primary: #a78bfa;
-  --color-primary-content: #21172f;
+  --color-primary: #b89afa;
+  --color-primary-content: #231035;
+  --color-secondary: #d0a6f4;
+  --color-secondary-content: #2a1239;
+  --color-accent: #f29cd6;
+  --color-accent-content: #381329;
+  --color-neutral: #dbc8f6;
+  --color-neutral-content: #241430;
 
-  --color-secondary: #8b5cf6;
-  --color-secondary-content: #ffffff;
+  --color-info: #93c5fd;
+  --color-info-content: #152743;
+  --color-success: #86efac;
+  --color-success-content: #193522;
+  --color-warning: #facc6b;
+  --color-warning-content: #3e2906;
+  --color-error: #fda4af;
+  --color-error-content: #481b26;
 
-  --color-accent: #ec4899;
-  --color-accent-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: .75rem;
+  --radius-box: 1.25rem;
+  --size-selector: .25rem;
+  --size-field: .25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
