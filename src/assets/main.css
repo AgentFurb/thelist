@@ -13,6 +13,38 @@ body {
   font-family: Inter, system-ui, sans-serif;
 }
 
+/* Purple gradient used in the hero heading */
+.brand-gradient {
+  background: linear-gradient(
+    135deg,
+    #a78bfa,
+    #8b5cf6,
+    #ec4899
+  );
+
+  background-clip: text;
+  color: transparent;
+}
+
+/* Purple background glow */
+.hero-glow {
+  background: radial-gradient(
+    ellipse at 80% 20%,
+    rgba(139, 92, 246, 0.17),
+    transparent 55%
+  );
+}
+
+/* Placeholder background for cover artwork */
+.poster {
+  background: linear-gradient(
+    145deg,
+    #4c1d95,
+    #7c3aed,
+    #db2777
+  );
+}
+
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
