@@ -3,6 +3,16 @@
   themes: false;
 }
 
+/* Smooth scrolling between sections */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global typography */
+body {
+  font-family: Inter, system-ui, sans-serif;
+}
+
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
