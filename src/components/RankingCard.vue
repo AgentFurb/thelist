@@ -34,7 +34,7 @@ defineProps({
       </span>
 
       <!-- Cover image -->
-      <CoverArtwork
+      <Covers
         :src="item.coverImage"
         :alt="`${item.title} cover artwork`"
         :icon="category.icon"

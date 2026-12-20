@@ -16,7 +16,7 @@ defineProps({
     <!-- Featured cover -->
     <div class="lg:w-1/2 relative">
 
-      <CoverArtwork
+      <Covers
         :src="item.coverImage"
         :alt="`${item.title} cover artwork`"
         :icon="category.icon"
