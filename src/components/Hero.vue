@@ -2,10 +2,15 @@
 import { computed } from 'vue'
 
 const props = defineProps({
-  year: Number,
-  categories: Array,
+  year: {
+    type: Number,
+    required: true,
+  },
+  categories: {
+    type: Array,
+    required: true,
+  },
 })
-
 // Calculate the total number of selections
 const total = computed(() => {
   return props.categories.reduce(
@@ -16,24 +21,46 @@ const total = computed(() => {
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-base-100 lg:min-h-[calc(100svh-4rem)]">
+  <section
+    class="relative overflow-hidden bg-base-100
+           lg:min-h-[calc(100svh-5rem)]"
+  >
+    <!-- Background -->
+    <div
+      class="pointer-events-none absolute inset-0 hero-glow"
+      aria-hidden="true"
+    ></div>
 
-    <!-- Background glow -->
-    <div class="absolute inset-0 hero-glow"></div>
-
-    <!-- Main container -->
-    <div class="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-20 xl:py-28">
-
-      <!-- Content -->
-      <div class="max-w-4xl lg:max-w-5xl xl:max-w-6xl">
+    <!-- Container -->
+    <div
+      class="hero-content-container relative mx-auto w-full max-w-7xl
+             px-4 py-12
+             sm:px-6 sm:py-16
+             md:py-20
+             lg:px-8 lg:py-24
+             xl:py-28"
+    >
+      <div class="max-w-6xl">
 
         <!-- Badge -->
-        <div class="badge badge-primary badge-outline mb-8">
+        <div
+          class="badge badge-primary badge-outline
+                 mb-6 px-3 py-4 text-xs
+                 sm:mb-8 sm:px-4"
+        >
           THE ANNUAL CULTURE EDIT
         </div>
 
         <!-- Heading -->
-        <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] 2xl:text-[12rem] font-black tracking-tighter leading-[0.95]">
+        <h1
+          class="font-black tracking-tighter leading-[0.95]
+                 text-[clamp(3.5rem,12vw,5rem)]
+                 sm:text-7xl
+                 md:text-8xl
+                 lg:text-9xl
+                 xl:text-[10rem]
+                 2xl:text-[12rem]"
+        >
           BEST OF<br />
 
           <span class="brand-gradient">
@@ -42,18 +69,32 @@ const total = computed(() => {
         </h1>
 
         <!-- Introduction -->
-        <p class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl text-base-content/60 mt-6 lg:mt-12 max-w-3xl">
+        <p
+          class="mt-6 max-w-3xl
+                 text-base leading-relaxed
+                 text-base-content/65
+                 sm:mt-8 sm:text-lg
+                 md:text-xl
+                 lg:mt-12 lg:text-2xl
+                 xl:text-3xl"
+        >
           The stories we watched. The music we loved.
           The worlds we explored.
         </p>
 
         <!-- Button and statistics -->
-        <div class="mt-8 lg:mt-16 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-12">
-
-          <!-- Explore button -->
+        <div
+          class="mt-8 flex flex-col gap-8
+                 sm:mt-10
+                 lg:mt-16 lg:flex-row lg:items-center
+                 lg:gap-10 xl:gap-12"
+        >
+          <!-- Button -->
           <a
             href="#rankings"
-            class="btn btn-primary btn-md mt-6 lg:btn-lg gap-3 self-start shrink-0"
+            class="btn btn-primary btn-md
+                   w-fit shrink-0 gap-3
+                   sm:btn-lg"
           >
             Explore the rankings
 
@@ -64,35 +105,55 @@ const total = computed(() => {
           </a>
 
           <!-- Statistics -->
-          <div class="stats bg-transparent shadow-none">
-
-            <div class="stat">
-              <div class="stat-value text-2xl sm:text-3xl lg:text-5xl">
+          <div
+            class="grid w-full grid-cols-3 gap-2
+                   sm:max-w-xl sm:gap-6
+                   lg:max-w-2xl"
+          >
+            <div class="min-w-0">
+              <div
+                class="text-2xl font-black
+                       sm:text-3xl lg:text-5xl"
+              >
                 {{ categories.length }}
               </div>
-              <div class="stat-desc text-xs sm:text-sm lg:text-base">
+              <div
+                class="mt-1 text-xs text-base-content/60
+                       sm:text-sm lg:text-base"
+              >
                 Categories
               </div>
             </div>
 
-            <div class="stat">
-              <div class="stat-value text-2xl sm:text-3xl lg:text-5xl">
+            <div class="min-w-0">
+              <div
+                class="text-2xl font-black
+                       sm:text-3xl lg:text-5xl"
+              >
                 {{ total }}
               </div>
-              <div class="stat-desc text-xs sm:text-sm lg:text-base">
+              <div
+                class="mt-1 text-xs text-base-content/60
+                       sm:text-sm lg:text-base"
+              >
                 Selections
               </div>
             </div>
 
-            <div class="stat">
-              <div class="stat-value text-2xl sm:text-3xl lg:text-5xl">
+            <div class="min-w-0">
+              <div
+                class="text-2xl font-black
+                       sm:text-3xl lg:text-5xl"
+              >
                 {{ year }}
               </div>
-              <div class="stat-desc text-xs sm:text-sm lg:text-base">
+              <div
+                class="mt-1 text-xs text-base-content/60
+                       sm:text-sm lg:text-base"
+              >
                 Year in review
               </div>
             </div>
-
           </div>
         </div>
 

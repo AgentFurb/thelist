@@ -122,3 +122,10 @@ body {
   --depth: 1;
   --noise: 0;
 }
+
+/* Reduce hero top spacing on shorter laptop screens */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .hero-content-container {
+    padding-top: 2rem;
+  }
+}
