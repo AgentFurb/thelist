@@ -21,15 +21,19 @@ defineProps({
 </script>
 
 <template>
-  <article
-    class="card bg-base-100 border border-base-300"
-  >
-    <div class="flex items-center gap-4 p-4">
+<article
+  class="group card bg-base-100 border border-base-300
+         transition-all duration-300 ease-out
+         hover:-translate-y-1
+         hover:border-primary
+         hover:shadow-xl
+         hover:shadow-primary/10
+         cursor-default"
+>
+    <div class="flex items-center gap-5 p-5 md:p-6">
 
       <!-- Ranking number -->
-      <span
-        class="text-3xl font-black text-base-content/30 w-10"
-      >
+      <span class="text-3xl md:text-4xl font-black text-base-content/30 w-12 shrink-0">
         {{ String(rank).padStart(2, '0') }}
       </span>
 
@@ -38,12 +42,14 @@ defineProps({
         :src="item.coverImage"
         :alt="`${item.title} cover artwork`"
         :icon="category.icon"
+        :category="category.id"
+       
       />
 
       <!-- Ranking information -->
       <div class="min-w-0 flex-1">
 
-        <h3 class="font-bold">
+        <h3 class="font-bold text-lg md:text-xl leading-tight">
           {{ item.title }}
         </h3>
 

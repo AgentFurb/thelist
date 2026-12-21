@@ -28,9 +28,6 @@ const year = ref(years[0])
 // Store the selected category
 const categoryId = ref('movies')
 
-// Store the selected theme
-const theme = ref('dark')
-
 // Get categories for the selected year
 const categories = computed(() => {
   return rankings[year.value] ?? []
@@ -53,32 +50,33 @@ const otherItems = computed(() => {
   return category.value?.items.slice(1) ?? []
 })
 
-// Apply the selected daisyUI theme
-watch(theme, (newTheme) => {
-  document.documentElement.dataset.theme = newTheme
-}, {
-  immediate: true,
-})
-
 // Reset the category when changing years
 watch(year, () => {
   categoryId.value = categories.value[0]?.id ?? ''
 })
 
-// Detect the user's preferred theme
-onMounted(() => {
-  const prefersLight = window.matchMedia(
-    '(prefers-color-scheme: light)'
-  ).matches
+// Get the previously selected theme
+const savedTheme = localStorage.getItem('theme')
 
-  theme.value = prefersLight ? 'light' : 'dark'
+// Detect the system theme
+const systemTheme = window.matchMedia(
+  '(prefers-color-scheme: dark)'
+).matches ? 'dark' : 'light'
+
+// Prefer the saved theme over the system theme
+const theme = ref(savedTheme || systemTheme)
+
+// Apply and save theme changes
+watch(theme, (newTheme) => {
+  document.documentElement.dataset.theme = newTheme
+  localStorage.setItem('theme', newTheme)
+}, {
+  immediate: true,
 })
 
-// Toggle between light and dark
+// Toggle the theme
 function toggleTheme() {
-  theme.value = theme.value === 'dark'
-    ? 'light'
-    : 'dark'
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
 }
 
 </script>

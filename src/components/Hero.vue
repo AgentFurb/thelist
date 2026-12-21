@@ -20,7 +20,7 @@ const total = computed(() => {
 
     <div class="absolute inset-0 hero-glow"></div>
 
-    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-24">
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-28 lg:py-36">
 
       <div class="max-w-4xl">
 
@@ -28,7 +28,7 @@ const total = computed(() => {
           THE ANNUAL CULTURE EDIT
         </div>
 
-        <h1 class="text-7xl md:text-8xl font-black tracking-tighter">
+        <h1 class="text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-none">
           BEST OF<br>
 
           <span class="brand-gradient">

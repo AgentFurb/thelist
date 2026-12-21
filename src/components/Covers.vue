@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 
-// Properties passed to this component
+// Component properties
 const props = defineProps({
   src: {
     type: String,
@@ -24,7 +24,7 @@ const props = defineProps({
   },
 })
 
-// Tracks whether an image failed to load
+// Track whether the image failed to load
 const imageError = ref(false)
 
 // Reset the error when the image URL changes
@@ -35,7 +35,7 @@ watch(
   }
 )
 
-// Called when the browser cannot load the image
+// Handle broken image URLs
 function handleImageError() {
   imageError.value = true
 }
@@ -46,34 +46,35 @@ function handleImageError() {
     class="relative overflow-hidden bg-base-300"
     :class="
       featured
-        ? 'w-full h-full min-h-80'
-        : 'w-16 h-20 shrink-0 rounded-xl'
+        ? 'w-full h-full'
+        : 'w-20 h-28 shrink-0 rounded-xl'
     "
   >
-
-    <!-- Display image when available -->
+    <!-- Cover image -->
     <img
       v-if="src && !imageError"
+      :key="src"
       :src="src"
       :alt="alt"
       :loading="featured ? 'eager' : 'lazy'"
-      class="w-full h-full object-cover"
-      :class="featured ? 'absolute inset-0' : ''"
+      class="absolute inset-0 h-full w-full
+             object-cover transition-transform
+             duration-500 group-hover:scale-105"
       @error="handleImageError"
     />
 
-    <!-- Fallback icon -->
+    <!-- Fallback artwork -->
     <div
       v-else
-      class="w-full h-full poster flex items-center justify-center"
+      class="poster absolute inset-0
+             flex items-center justify-center
+             text-white"
     >
       <font-awesome-icon
         :icon="['fas', icon]"
-        class="text-white"
-        :class="featured ? 'text-8xl' : 'text-3xl'"
+        :class="featured ? 'text-8xl' : 'text-4xl'"
         aria-hidden="true"
       />
     </div>
-
   </div>
 </template>
