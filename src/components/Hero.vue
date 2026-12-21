@@ -16,66 +16,87 @@ const total = computed(() => {
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-base-100">
+  <section class="relative overflow-hidden bg-base-100 lg:min-h-[calc(100svh-4rem)]">
 
+    <!-- Background glow -->
     <div class="absolute inset-0 hero-glow"></div>
 
-    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-28 lg:py-36">
+    <!-- Main container -->
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-20 xl:py-28">
 
-      <div class="max-w-4xl">
+      <!-- Content -->
+      <div class="max-w-4xl lg:max-w-5xl xl:max-w-6xl">
 
+        <!-- Badge -->
         <div class="badge badge-primary badge-outline mb-8">
           THE ANNUAL CULTURE EDIT
         </div>
 
-        <h1 class="text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-none">
-          BEST OF<br>
+        <!-- Heading -->
+        <h1 class="text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] 2xl:text-[12rem] font-black tracking-tighter leading-[0.95]">
+          BEST OF<br />
 
           <span class="brand-gradient">
             {{ year }}.
           </span>
         </h1>
 
-        <p class="text-lg text-base-content/60 mt-8 max-w-2xl">
+        <!-- Introduction -->
+        <p class="text-lg md:text-xl lg:text-2xl xl:text-3xl text-base-content/60 mt-8 lg:mt-12 max-w-3xl">
           The stories we watched. The music we loved.
           The worlds we explored.
         </p>
 
-        <a href="#rankings" class="btn btn-primary btn-lg mt-8">
-          Explore the rankings
+        <!-- Button and statistics -->
+        <div class="mt-10 lg:mt-16 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
 
-          <font-awesome-icon icon="arrow-right" />
-        </a>
+          <!-- Explore button -->
+          <a
+            href="#rankings"
+            class="btn btn-primary btn-lg lg:btn-xl gap-3 self-start shrink-0 mt-5"
+          >
+            Explore the rankings
 
-        <!-- Dynamic statistics -->
-        <div class="stats bg-transparent shadow-none mt-12">
+            <font-awesome-icon
+              icon="arrow-right"
+              aria-hidden="true"
+            />
+          </a>
 
-          <div class="stat">
-            <div class="stat-value">
-              {{ categories.length }}
+          <!-- Statistics -->
+          <div class="stats bg-transparent shadow-none">
+
+            <div class="stat">
+              <div class="stat-value text-3xl lg:text-5xl">
+                {{ categories.length }}
+              </div>
+              <div class="stat-desc text-sm lg:text-base">
+                Categories
+              </div>
             </div>
-            <div class="stat-desc">Categories</div>
-          </div>
 
-          <div class="stat">
-            <div class="stat-value">
-              {{ total }}
+            <div class="stat">
+              <div class="stat-value text-3xl lg:text-5xl">
+                {{ total }}
+              </div>
+              <div class="stat-desc text-sm lg:text-base">
+                Selections
+              </div>
             </div>
-            <div class="stat-desc">Selections</div>
-          </div>
 
-          <div class="stat">
-            <div class="stat-value">
-              {{ year }}
+            <div class="stat">
+              <div class="stat-value text-3xl lg:text-5xl">
+                {{ year }}
+              </div>
+              <div class="stat-desc text-sm lg:text-base">
+                Year in review
+              </div>
             </div>
-            <div class="stat-desc">Year in review</div>
-          </div>
 
+          </div>
         </div>
 
       </div>
-
     </div>
-
   </section>
 </template>

@@ -35,7 +35,7 @@ defineProps({
       >
         <!-- LEFT: POSTER -->
         <div
-          class="relative z-10 w-full max-w-70
+          class="aura relative z-10 w-full max-w-70
                  shrink-0 lg:w-[320px] lg:max-w-none
                  -mt-8 lg:-mt-10"
         >
