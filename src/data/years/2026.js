@@ -12,7 +12,7 @@ export const rankings2026 = [
         "title": "Project Hail Mary",
         "creator": "Phil Lord, Christopher Miller",
         "releaseYear": 2026,
-        "coverImage": "https://cdn4.creativecirclemedia.com/severna/original/20260408-130830-4d0-Ruppert-Project-Hail-Mary.jpg"
+        "coverImage": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-2000-0-3000-crop.jpg?v=ac31b6ec03"
       },
       {
         "title": "Dune: Part Three",

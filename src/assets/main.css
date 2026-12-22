@@ -13,112 +13,180 @@ body {
   font-family: Inter, system-ui, sans-serif;
 }
 
-/* Purple gradient used in the hero heading */
+/* Light mode */
 .brand-gradient {
   background: linear-gradient(
     135deg,
-    #a78bfa,
-    #8b5cf6,
-    #ec4899
+    #c64f2f,
+    #d9813b,
+    #a47a36
   );
 
   background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
 }
 
-/* Purple background glow */
+/* Dark mode */
+[data-theme="dark"] .brand-gradient {
+  background: linear-gradient(
+    135deg,
+    #ff875e,
+    #f4aa65,
+    #e4b96a
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 .hero-glow {
   background: radial-gradient(
     ellipse at 80% 20%,
-    rgba(139, 92, 246, 0.17),
+    rgba(198, 79, 47, 0.12),
     transparent 55%
   );
 }
 
-/* Placeholder background for cover artwork */
+[data-theme="dark"] .hero-glow {
+  background: radial-gradient(
+    ellipse at 80% 20%,
+    rgba(255, 135, 94, 0.09),
+    transparent 55%
+  );
+}
+
 .poster {
   background: linear-gradient(
     145deg,
-    #4c1d95,
-    #7c3aed,
-    #db2777
+    #6b2d20,
+    #c64f2f,
+    #a47a36
   );
 }
+
+[data-theme="dark"] .poster {
+  background: linear-gradient(
+    145deg,
+    #3c211a,
+    #8d402c,
+    #755c32
+  );
+}
+
+/* ========================================
+   LIGHT THEME - CINEMA NOIR
+======================================== */
 
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  prefersdark: false;
   color-scheme: light;
 
-  --color-base-100: #ffffff;
-  --color-base-200: #f7f2ff;
-  --color-base-300: #e9ddfa;
-  --color-base-content: #281739;
+  /* Backgrounds */
+  --color-base-100: #fffdf8;
+  --color-base-200: #f5f1e9;
+  --color-base-300: #e5ded2;
+  --color-base-content: #29251f;
 
-  --color-primary: #713bd2;
+  /* Primary: Burnt orange */
+  --color-primary: #c64f2f;
   --color-primary-content: #ffffff;
-  --color-secondary: #9e69d5;
-  --color-secondary-content: #ffffff;
-  --color-accent: #d35caa;
-  --color-accent-content: #ffffff;
-  --color-neutral: #352445;
-  --color-neutral-content: #ffffff;
 
-  --color-info: #2563eb;
+  /* Secondary: Antique gold */
+  --color-secondary: #a47a36;
+  --color-secondary-content: #ffffff;
+
+  /* Accent: Olive green */
+  --color-accent: #73834a;
+  --color-accent-content: #ffffff;
+
+  /* Neutral */
+  --color-neutral: #36332d;
+  --color-neutral-content: #fffdf8;
+
+  /* Status colors */
+  --color-info: #2c7381;
   --color-info-content: #ffffff;
-  --color-success: #168052;
+
+  --color-success: #4d7c45;
   --color-success-content: #ffffff;
-  --color-warning: #9b5900;
-  --color-warning-content: #ffffff;
-  --color-error: #c52f51;
+
+  --color-warning: #e5aa48;
+  --color-warning-content: #322000;
+
+  --color-error: #c54435;
   --color-error-content: #ffffff;
 
-  --radius-selector: 1rem;
-  --radius-field: .75rem;
-  --radius-box: 1.25rem;
-  --size-selector: .25rem;
-  --size-field: .25rem;
+  /* Component styling */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
   --border: 1px;
+
   --depth: 1;
   --noise: 0;
 }
 
+/* ========================================
+   DARK THEME - CINEMA NOIR
+======================================== */
+
 @plugin "daisyui/theme" {
   name: "dark";
-  default: false;
   prefersdark: true;
   color-scheme: dark;
 
-  --color-base-100: #130c20;
-  --color-base-200: #20132f;
-  --color-base-300: #352044;
-  --color-base-content: #f5edff;
+  /* Backgrounds */
+  --color-base-100: #211f1c;
+  --color-base-200: #151411;
+  --color-base-300: #37332d;
+  --color-base-content: #f4eee4;
 
-  --color-primary: #b89afa;
-  --color-primary-content: #231035;
-  --color-secondary: #d0a6f4;
-  --color-secondary-content: #2a1239;
-  --color-accent: #f29cd6;
-  --color-accent-content: #381329;
-  --color-neutral: #dbc8f6;
-  --color-neutral-content: #241430;
+  /* Primary: Cinematic orange */
+  --color-primary: #ff875e;
+  --color-primary-content: #35170d;
 
-  --color-info: #93c5fd;
-  --color-info-content: #152743;
-  --color-success: #86efac;
-  --color-success-content: #193522;
-  --color-warning: #facc6b;
-  --color-warning-content: #3e2906;
-  --color-error: #fda4af;
-  --color-error-content: #481b26;
+  /* Secondary: Warm gold */
+  --color-secondary: #e4b96a;
+  --color-secondary-content: #30200c;
 
-  --radius-selector: 1rem;
-  --radius-field: .75rem;
-  --radius-box: 1.25rem;
-  --size-selector: .25rem;
-  --size-field: .25rem;
+  /* Accent: Sage olive */
+  --color-accent: #a8b879;
+  --color-accent-content: #202815;
+
+  /* Neutral */
+  --color-neutral: #39352f;
+  --color-neutral-content: #f4eee4;
+
+  /* Status colors */
+  --color-info: #72bfcc;
+  --color-info-content: #102b30;
+
+  --color-success: #98cb82;
+  --color-success-content: #20321a;
+
+  --color-warning: #f3c46b;
+  --color-warning-content: #332100;
+
+  --color-error: #ff8977;
+  --color-error-content: #3a120c;
+
+  /* Component styling */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
   --border: 1px;
+
   --depth: 1;
   --noise: 0;
 }

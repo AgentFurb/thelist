@@ -11,7 +11,7 @@ const socialLinks=[
 <template>
 <footer class="bg-base-200 border-t border-base-300"><div class="max-w-7xl mx-auto px-5 lg:px-8 py-12">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-    <div><a href="#" class="text-2xl font-black tracking-tight">THE<span class="text-violet-500">LIST.</span></a><p class="text-base-content/60 text-sm mt-3">A personal year in culture.</p></div>
+    <div><a href="#" class="text-2xl font-black tracking-tight">THE<span class="text-primary">LIST.</span></a><p class="text-base-content/60 text-sm mt-3">A personal year in culture.</p></div>
     <nav aria-label="Footer navigation"><h3 class="font-bold mb-4">Explore</h3><div class="flex flex-col items-start gap-3"><a href="#rankings" class="link link-hover">Rankings</a><a href="#categories" class="link link-hover">Categories</a><a href="#about" class="link link-hover">About</a></div></nav>
     <nav aria-label="Social media"><h3 class="font-bold mb-4">Follow me</h3><div class="flex flex-wrap gap-2"><a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm gap-2" :aria-label="`Visit ${social.name}`"><font-awesome-icon :icon="social.icon" aria-hidden="true" /> {{social.name}}</a></div></nav>
   </div>
