@@ -38,7 +38,7 @@ const total = computed(() => {
              sm:px-6 sm:py-16
              md:py-20
              lg:px-8 lg:py-24
-             xl:py-28"
+             xl:py-50"
     >
       <div class="max-w-6xl">
         <!-- Heading -->

@@ -27,7 +27,7 @@ const emit = defineEmits(['select'])
       v-for="category in categories"
       :key="category.id"
       type="button"
-      class="btn gap-2"
+      class="btn gap-2 hover:border-primary"
       :class="
         selected === category.id
           ? 'btn-primary'
