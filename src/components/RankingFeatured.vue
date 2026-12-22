@@ -135,16 +135,6 @@ defineProps({
           >
             {{ item.description || category.description }}
           </p>
-
-          <!-- Top pick badge -->
-          <div class="mt-8">
-            <span
-              class="badge badge-primary badge-outline
-                     px-4 py-3 font-semibold"
-            >
-              Top pick
-            </span>
-          </div>
         </div>
       </div>
     </div>

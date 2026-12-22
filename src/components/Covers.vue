@@ -47,7 +47,7 @@ function handleImageError() {
     :class="
       featured
         ? 'w-full h-full'
-        : 'w-20 h-28 shrink-0 rounded-xl'
+        : 'w-20 aspect-[2/3] shrink-0 rounded-xl'
     "
   >
     <!-- Cover image -->
@@ -57,9 +57,9 @@ function handleImageError() {
       :src="src"
       :alt="alt"
       :loading="featured ? 'eager' : 'lazy'"
-      class="absolute inset-0 h-full w-full
-             object-cover transition-transform
-             duration-500 group-hover:scale-105"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+      style="image-rendering: auto"
       @error="handleImageError"
     />
 
