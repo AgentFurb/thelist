@@ -83,7 +83,7 @@ defineProps({
             class="mb-4 text-xs font-bold uppercase
                    tracking-[0.3em] text-primary"
           >
-            Editor's Pick
+            Ferdy's Pick
           </p>
 
           <!-- Title -->

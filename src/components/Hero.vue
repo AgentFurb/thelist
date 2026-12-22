@@ -41,16 +41,6 @@ const total = computed(() => {
              xl:py-28"
     >
       <div class="max-w-6xl">
-
-        <!-- Badge -->
-        <div
-          class="badge badge-primary badge-outline
-                 mb-6 px-3 py-4 text-xs
-                 sm:mb-8 sm:px-4"
-        >
-          THE ANNUAL CULTURE EDIT
-        </div>
-
         <!-- Heading -->
         <h1
           class="font-black tracking-tighter leading-[0.95]
@@ -78,7 +68,7 @@ const total = computed(() => {
                  lg:mt-12 lg:text-2xl
                  xl:text-3xl"
         >
-          The stories we watched. The music we loved.
+          The stories we watched. The music we loved.<br>
           The worlds we explored.
         </p>
 
@@ -86,7 +76,7 @@ const total = computed(() => {
         <div
           class="mt-8 flex flex-col gap-8
                  sm:mt-10
-                 lg:mt-16 lg:flex-row lg:items-center
+                 lg:mt-8 lg:flex-row lg:items-center
                  lg:gap-10 xl:gap-12"
         >
           <!-- Button -->
