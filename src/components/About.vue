@@ -4,7 +4,8 @@
       <div class="max-w-2xl">
         <h2 class="text-3xl font-black mb-4">A year worth remembering.</h2>
         <p class="text-base-content/60 leading-relaxed">
-          THE LIST. is a personal archive of favorite movies, television shows, albums, games, and books.
+          THE LIST. is a personal archive of favorite movies, television shows,
+          albums, games, and books.
         </p>
       </div>
     </div>

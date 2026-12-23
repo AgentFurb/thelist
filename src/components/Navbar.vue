@@ -1,41 +1,35 @@
 <script setup>
-import { computed } from 'vue'
+import { computed } from "vue";
 
 // Values received from App.vue
 const props = defineProps({
   years: Array,
   year: Number,
   theme: String,
-})
+});
 
 // Events sent to App.vue
-const emit = defineEmits([
-  'update:year',
-  'toggle-theme',
-])
+const emit = defineEmits(["update:year", "toggle-theme"]);
 
 const themeLabel = computed(() => {
-  return props.theme === 'dark'
-    ? 'Switch to light mode'
-    : 'Switch to dark mode'
-})
+  return props.theme === "dark"
+    ? "Switch to light mode"
+    : "Switch to dark mode";
+});
 </script>
 
 <template>
   <header class="bg-base-100 border-b border-base-300">
-
     <div class="navbar h-18 lg:h-20 max-w-7xl mx-auto px-4 lg:px-8">
-
       <!-- Logo -->
       <div class="navbar-start">
-        <a href="#" class="text-2xl lg:text-3xl font-black tracking-tight">THE<span class="text-primary">LIST.</span></a>
+        <a href="#" class="text-2xl lg:text-3xl font-black tracking-tight"
+          >THE<span class="text-primary">LIST.</span></a
+        >
       </div>
 
       <!-- Navigation -->
-      <nav
-        class="navbar-center hidden lg:flex"
-        aria-label="Main navigation"
-      >
+      <nav class="navbar-center hidden lg:flex" aria-label="Main navigation">
         <ul class="menu menu-horizontal gap-2 lg:gap-4 text-lg font-medium">
           <li><a href="#rankings">Rankings</a></li>
           <li><a href="#categories">Categories</a></li>
@@ -45,19 +39,14 @@ const themeLabel = computed(() => {
 
       <!-- Controls -->
       <div class="navbar-end gap-2">
-
         <!-- Year selector -->
-        <label for="yearSelect" class="sr-only">
-          Select year
-        </label>
+        <label for="yearSelect" class="sr-only"> Select year </label>
 
         <select
           id="yearSelect"
           class="select select-md w-28 text-base"
           :value="year"
-          @change="
-            emit('update:year', Number($event.target.value))
-          "
+          @change="emit('update:year', Number($event.target.value))"
         >
           <option
             v-for="availableYear in years"
@@ -81,10 +70,7 @@ const themeLabel = computed(() => {
             aria-hidden="true"
           />
         </button>
-
       </div>
-
     </div>
-
   </header>
 </template>

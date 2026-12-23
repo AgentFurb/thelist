@@ -15,12 +15,7 @@ body {
 
 /* Light mode */
 .brand-gradient {
-  background: linear-gradient(
-    135deg,
-    #c64f2f,
-    #d9813b,
-    #a47a36
-  );
+  background: linear-gradient(135deg, #c64f2f, #d9813b, #a47a36);
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -29,12 +24,7 @@ body {
 
 /* Dark mode */
 [data-theme="dark"] .brand-gradient {
-  background: linear-gradient(
-    135deg,
-    #ff875e,
-    #f4aa65,
-    #e4b96a
-  );
+  background: linear-gradient(135deg, #ff875e, #f4aa65, #e4b96a);
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -58,21 +48,11 @@ body {
 }
 
 .poster {
-  background: linear-gradient(
-    145deg,
-    #6b2d20,
-    #c64f2f,
-    #a47a36
-  );
+  background: linear-gradient(145deg, #6b2d20, #c64f2f, #a47a36);
 }
 
 [data-theme="dark"] .poster {
-  background: linear-gradient(
-    145deg,
-    #3c211a,
-    #8d402c,
-    #755c32
-  );
+  background: linear-gradient(145deg, #3c211a, #8d402c, #755c32);
 }
 
 /* ========================================

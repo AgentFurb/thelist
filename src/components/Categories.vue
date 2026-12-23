@@ -10,12 +10,11 @@ defineProps({
     type: String,
     required: true,
   },
-})
+});
 
 // Event sent back to App.vue
-const emit = defineEmits(['select'])
+const emit = defineEmits(["select"]);
 </script>
-
 <template>
   <div
     id="categories"
@@ -28,18 +27,11 @@ const emit = defineEmits(['select'])
       :key="category.id"
       type="button"
       class="btn gap-2 hover:border-primary"
-      :class="
-        selected === category.id
-          ? 'btn-primary'
-          : 'btn-outline'
-      "
+      :class="selected === category.id ? 'btn-primary' : 'btn-outline'"
       :aria-pressed="selected === category.id"
       @click="emit('select', category.id)"
     >
-      <font-awesome-icon
-        :icon="['fas', category.icon]"
-        aria-hidden="true"
-      />
+      <font-awesome-icon :icon="['fas', category.icon]" aria-hidden="true" />
 
       {{ category.name }}
     </button>

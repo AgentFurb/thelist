@@ -1,43 +1,43 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch } from "vue";
 
 // Component properties
 const props = defineProps({
   src: {
     type: String,
-    default: '',
+    default: "",
   },
 
   alt: {
     type: String,
-    default: '',
+    default: "",
   },
 
   icon: {
     type: String,
-    default: 'film',
+    default: "film",
   },
 
   featured: {
     type: Boolean,
     default: false,
   },
-})
+});
 
 // Track whether the image failed to load
-const imageError = ref(false)
+const imageError = ref(false);
 
 // Reset the error when the image URL changes
 watch(
   () => props.src,
   () => {
-    imageError.value = false
-  }
-)
+    imageError.value = false;
+  },
+);
 
 // Handle broken image URLs
 function handleImageError() {
-  imageError.value = true
+  imageError.value = true;
 }
 </script>
 
@@ -45,9 +45,7 @@ function handleImageError() {
   <div
     class="relative overflow-hidden bg-base-300"
     :class="
-      featured
-        ? 'w-full h-full'
-        : 'w-20 aspect-[2/3] shrink-0 rounded-xl'
+      featured ? 'w-full h-full' : 'w-20 aspect-[2/3] shrink-0 rounded-xl'
     "
   >
     <!-- Cover image -->
@@ -66,9 +64,7 @@ function handleImageError() {
     <!-- Fallback artwork -->
     <div
       v-else
-      class="poster absolute inset-0
-             flex items-center justify-center
-             text-white"
+      class="poster absolute inset-0 flex items-center justify-center text-white"
     >
       <font-awesome-icon
         :icon="['fas', icon]"
