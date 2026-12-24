@@ -1,81 +1,94 @@
-<script setup>
-import About from "@/components/About.vue";
-import Categories from "@/components/Categories.vue";
-import Footer from "@/components/Footer.vue";
-import Hero from "@/components/Hero.vue";
-import Navbar from "@/components/Navbar.vue";
-import RankingCard from "@/components/RankingCard.vue";
-import RankingFeatured from "@/components/RankingFeatured.vue";
+<script setup lang="ts">
+import { ref, computed, watch } from "vue";
 
-import { ref, computed, watch, onMounted } from "vue";
+// Components
+import Navbar from "./components/Navbar.vue";
+import Hero from "./components/Hero.vue";
+import Categories from "./components/Categories.vue";
+import RankingFeatured from "./components/RankingFeatured.vue";
+import RankingCard from "./components/RankingCard.vue";
+import About from "./components/About.vue";
+import Footer from "./components/Footer.vue";
 
-// Import our ranking data
+// Data
 import { rankings } from "./data/rankings";
 
-// Get all available years
-const years = Object.keys(rankings)
+// Types
+import type {
+  CategoryId,
+  RankingCategory,
+  RankingItem,
+  Theme,
+} from "./types/ranking";
+
+// Available years, newest first
+const years: number[] = Object.keys(rankings)
   .map(Number)
   .sort((a, b) => b - a);
 
-// Store the selected year
-const year = ref(years[0]);
+const defaultYear = 2026;
 
-// Store the selected category
-const categoryId = ref("movies");
+const year = ref<number>(
+  years.includes(defaultYear) ? defaultYear : (years[0] ?? defaultYear),
+);
 
-// Get categories for the selected year
-const categories = computed(() => {
+// Selected category
+const categoryId = ref<CategoryId>("movies");
+
+// Theme initialization
+const savedTheme = localStorage.getItem("theme");
+
+const systemTheme: Theme = window.matchMedia("(prefers-color-scheme: dark)")
+  .matches
+  ? "dark"
+  : "light";
+
+// Validate saved theme before using it
+const initialTheme: Theme =
+  savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemTheme;
+
+const theme = ref<Theme>(initialTheme);
+
+// Categories for selected year
+const categories = computed<RankingCategory[]>(() => {
   return rankings[year.value] ?? [];
 });
 
-// Find the selected category
-const category = computed(() => {
+// Currently selected category
+const category = computed<RankingCategory | undefined>(() => {
   return (
     categories.value.find((c) => c.id === categoryId.value) ??
     categories.value[0]
   );
 });
 
-// Get the number-one entry
-const winner = computed(() => {
+// Featured #1 ranking
+const winner = computed<RankingItem | undefined>(() => {
   return category.value?.items[0];
 });
 
-// Get rankings 2–10
-const otherItems = computed(() => {
+// Rankings 2-10
+const otherItems = computed<RankingItem[]>(() => {
   return category.value?.items.slice(1) ?? [];
 });
 
-// Reset the category when changing years
-watch(year, () => {
-  categoryId.value = categories.value[0]?.id ?? "";
-});
-
-// Get the previously selected theme
-const savedTheme = localStorage.getItem("theme");
-
-// Detect the system theme
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-  ? "dark"
-  : "light";
-
-// Prefer the saved theme over the system theme
-const theme = ref(savedTheme || systemTheme);
-
-// Apply and save theme changes
+// Apply and save theme
 watch(
   theme,
   (newTheme) => {
     document.documentElement.dataset.theme = newTheme;
     localStorage.setItem("theme", newTheme);
   },
-  {
-    immediate: true,
-  },
+  { immediate: true },
 );
 
-// Toggle the theme
-function toggleTheme() {
+// Reset category when changing years
+watch(year, () => {
+  categoryId.value = categories.value[0]?.id ?? "movies";
+});
+
+// Toggle theme
+function toggleTheme(): void {
   theme.value = theme.value === "dark" ? "light" : "dark";
 }
 </script>
@@ -100,7 +113,7 @@ function toggleTheme() {
       <!-- Category selection -->
       <Categories
         :categories="categories"
-        :selected="category?.id"
+        :selected="category?.id ?? ''"
         @select="categoryId = $event"
       />
 
@@ -113,7 +126,7 @@ function toggleTheme() {
       />
 
       <!-- Remaining rankings -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div v-if="category" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <RankingCard
           v-for="(item, index) in otherItems"
           :key="index"

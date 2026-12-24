@@ -1,18 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from "vue";
+import type { RankingCategory } from "../types/ranking";
 
-const props = defineProps({
-  year: {
-    type: Number,
-    required: true,
-  },
-  categories: {
-    type: Array,
-    required: true,
-  },
-});
-// Calculate the total number of selections
-const total = computed(() => {
+const props = defineProps<{
+  year: number;
+  categories: RankingCategory[];
+}>();
+
+const total = computed<number>(() => {
   return props.categories.reduce(
     (count, category) => count + category.items.length,
     0,

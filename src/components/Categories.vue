@@ -1,19 +1,16 @@
-<script setup>
-// Data received from App.vue
-defineProps({
-  categories: {
-    type: Array,
-    required: true,
-  },
+<script setup lang="ts">
+import type { CategoryId, RankingCategory } from "../types/ranking";
 
-  selected: {
-    type: String,
-    required: true,
-  },
-});
+// Props received from App.vue
+defineProps<{
+  categories: RankingCategory[];
+  selected: CategoryId | "";
+}>();
 
-// Event sent back to App.vue
-const emit = defineEmits(["select"]);
+// Events emitted to App.vue
+const emit = defineEmits<{
+  select: [categoryId: CategoryId];
+}>();
 </script>
 <template>
   <div

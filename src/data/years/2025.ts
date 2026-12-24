@@ -1,12 +1,14 @@
-// The list year 2025 is independent of the item release year.
-export const rankings2025 = [
+import type { RankingCategory } from "../../types/ranking";
+
+export const rankings2025: RankingCategory[] = [
   {
     id: "movies",
     name: "Movies",
     icon: "film",
     type: "Movie",
-    creatorLabel: "Directed by",
-    description: "My favorite movies of 2025.",
+    creatorLabel: "Director",
+    description: "My favorite movies of 2026.",
+
     items: [
       {
         title: "One Battle After Another",
