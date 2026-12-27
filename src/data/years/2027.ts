@@ -1,5 +1,7 @@
 // The list year 2027 is independent of the item release year.
-export const rankings2027 = [
+import type { RankingCategory } from "../../types/ranking";
+
+export const rankings2027: RankingCategory[] = [
   {
     id: "movies",
     name: "Movies",

@@ -1,6 +1,15 @@
-<script setup>
-defineProps({ year: Number });
-const socialLinks = [
+<script setup lang="ts">
+defineProps<{
+  year: number;
+}>();
+
+interface SocialLink {
+  name: string;
+  icon: string | [string, string];
+  url: string;
+}
+
+const socialLinks: SocialLink[] = [
   {
     name: "GitHub",
     icon: ["fab", "github"],

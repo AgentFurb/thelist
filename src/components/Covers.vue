@@ -1,33 +1,26 @@
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from "vue";
 
 // Component properties
-const props = defineProps({
-  src: {
-    type: String,
-    default: "",
-  },
+interface Props {
+  src?: string;
+  alt?: string;
+  icon?: string;
+  featured?: boolean;
+}
 
-  alt: {
-    type: String,
-    default: "",
-  },
-
-  icon: {
-    type: String,
-    default: "film",
-  },
-
-  featured: {
-    type: Boolean,
-    default: false,
-  },
+// Define default values
+const props = withDefaults(defineProps<Props>(), {
+  src: "",
+  alt: "",
+  icon: "film",
+  featured: false,
 });
 
-// Track whether the image failed to load
-const imageError = ref(false);
+// Track image loading errors
+const imageError = ref<boolean>(false);
 
-// Reset the error when the image URL changes
+// Reset errors when the image changes
 watch(
   () => props.src,
   () => {
@@ -36,7 +29,7 @@ watch(
 );
 
 // Handle broken image URLs
-function handleImageError() {
+function handleImageError(): void {
   imageError.value = true;
 }
 </script>

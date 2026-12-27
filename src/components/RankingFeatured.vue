@@ -1,23 +1,13 @@
-<script setup>
-import Covers from "@/components/Covers.vue";
+<script setup lang="ts">
+import Covers from "./Covers.vue";
 
-// Data passed from App.vue
-defineProps({
-  category: {
-    type: Object,
-    required: true,
-  },
+import type { RankingCategory, RankingItem } from "../types/ranking";
 
-  item: {
-    type: Object,
-    required: true,
-  },
-
-  year: {
-    type: Number,
-    required: true,
-  },
-});
+defineProps<{
+  category: RankingCategory;
+  item: RankingItem;
+  year: number;
+}>();
 </script>
 
 <template>

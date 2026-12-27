@@ -1,12 +1,14 @@
-// The list year 2026 is independent of the item release year.
-export const rankings2026 = [
+import type { RankingCategory } from "../../types/ranking";
+
+export const rankings2026: RankingCategory[] = [
   {
     id: "movies",
     name: "Movies",
     icon: "film",
     type: "Movie",
-    creatorLabel: "Directed by",
+    creatorLabel: "Director",
     description: "My favorite movies of 2026.",
+
     items: [
       {
         title: "Project Hail Mary",

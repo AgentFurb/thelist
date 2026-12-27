@@ -1,20 +1,69 @@
-<script setup>
-import { computed } from "vue";
+<script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted } from "vue";
+import type { Theme } from "../types/ranking";
 
-// Values received from App.vue
-const props = defineProps({
-  years: Array,
-  year: Number,
-  theme: String,
-});
+// Data received from App.vue
+const props = defineProps<{
+  years: number[];
+  year: number;
+  theme: Theme;
+}>();
 
 // Events sent to App.vue
-const emit = defineEmits(["update:year", "toggle-theme"]);
+const emit = defineEmits<{
+  "update:year": [year: number];
+  "toggle-theme": [];
+}>();
 
-const themeLabel = computed(() => {
+// Handle year selection
+function handleYearChange(event: Event): void {
+  const target = event.target;
+
+  if (!(target instanceof HTMLSelectElement)) {
+    return;
+  }
+
+  emit("update:year", Number(target.value));
+}
+
+// Accessible label for the theme switch
+const themeLabel = computed<string>(() => {
   return props.theme === "dark"
     ? "Switch to light mode"
     : "Switch to dark mode";
+});
+
+// Mobile menu state
+const menuOpen = ref<boolean>(false);
+
+// Navigation links
+const links = [
+  { label: "Rankings", href: "#rankings" },
+  { label: "Categories", href: "#categories" },
+  { label: "About", href: "#about" },
+];
+
+// Close the mobile menu
+function closeMenu(): void {
+  menuOpen.value = false;
+}
+
+// Close the menu when entering desktop layout
+let desktopQuery: MediaQueryList | undefined;
+
+function handleBreakpointChange(event: MediaQueryListEvent): void {
+  if (event.matches) {
+    closeMenu();
+  }
+}
+
+onMounted(() => {
+  desktopQuery = window.matchMedia("(min-width: 64rem)");
+  desktopQuery.addEventListener("change", handleBreakpointChange);
+});
+
+onUnmounted(() => {
+  desktopQuery?.removeEventListener("change", handleBreakpointChange);
 });
 </script>
 
@@ -46,7 +95,7 @@ const themeLabel = computed(() => {
           id="yearSelect"
           class="select select-md w-28 text-base"
           :value="year"
-          @change="emit('update:year', Number($event.target.value))"
+          @change="handleYearChange"
         >
           <option
             v-for="availableYear in years"
