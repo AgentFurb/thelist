@@ -18,7 +18,7 @@ defineProps<{
     <div class="flex items-center gap-5 p-5 md:p-6">
       <!-- Ranking number -->
       <span
-        class="text-3xl md:text-4xl font-black text-base-content/30 w-12 shrink-0"
+        class="text-3xl md:text-4xl font-black text-base-content/50 w-12 shrink-0"
       >
         {{ String(rank).padStart(2, "0") }}
       </span>

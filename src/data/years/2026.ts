@@ -328,6 +328,13 @@ export const rankings2026: RankingCategory[] = [
     description: "My favorite books of 2026.",
     items: [
       {
+        title: "Absolute Batman, Vol. 1: The Zoo",
+        creator: "Scott Snyder",
+        releaseYear: 2025,
+        coverImage:
+          "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1773427358i/223329645.jpg",
+      },
+      {
         title: "Avengers",
         creator: "Jonathan Hickman",
         releaseYear: 2013,
@@ -382,12 +389,6 @@ export const rankings2026: RankingCategory[] = [
         releaseYear: 2025,
         coverImage:
           "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1741718588i/222376658.jpg",
-      },
-      {
-        title: "",
-        creator: "",
-        releaseYear: 2026,
-        coverImage: "",
       },
       {
         title: "Halo: Parasite's Wake",
