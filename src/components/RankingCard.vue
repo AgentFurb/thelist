@@ -42,7 +42,7 @@ defineProps<{
           {{ item.creator }}
         </p>
 
-        <p v-if="item.releaseYear" class="text-xs text-base-content/50 mt-1">
+        <p v-if="item.releaseYear" class="text-xs text-base-content/70 mt-1">
           {{ item.releaseYear }}
         </p>
       </div>

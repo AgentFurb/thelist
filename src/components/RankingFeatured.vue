@@ -92,7 +92,7 @@ defineProps<{
           <!-- Description -->
           <p
             v-if="item.description || category.description"
-            class="mt-7 max-w-2xl text-lg leading-relaxed text-base-content/65"
+            class="mt-7 max-w-2xl text-lg leading-relaxed text-base-content/70"
           >
             {{ item.description || category.description }}
           </p>

@@ -45,7 +45,7 @@ const socialLinks: SocialLink[] = [
           <a href="#" class="text-2xl font-black tracking-tight"
             >THE<span class="text-primary">LIST.</span></a
           >
-          <p class="text-base-content/60 text-sm mt-3">
+          <p class="text-base-content/70 text-sm mt-3">
             A personal year in culture.
           </p>
         </div>
@@ -76,7 +76,7 @@ const socialLinks: SocialLink[] = [
         </nav>
       </div>
       <div
-        class="border-t border-base-300 mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-base-content/60"
+        class="border-t border-base-300 mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-base-content/70"
       >
         <p>© {{ year }} THE LIST.</p>
         <p>Made by Ferdy. with Vue 3 &amp; TailwindCSS</p>
