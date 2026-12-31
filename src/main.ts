@@ -22,6 +22,7 @@ import {
   faGoodreadsG,
   faTwitter,
   faLetterboxd,
+  faBluesky,
 } from "@fortawesome/free-brands-svg-icons";
 library.add(
   faFilm,
@@ -40,6 +41,7 @@ library.add(
   faGoodreadsG,
   faTwitter,
   faLetterboxd,
+  faBluesky,
 );
 const app = createApp(App);
 app.component("font-awesome-icon", FontAwesomeIcon);
