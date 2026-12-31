@@ -11,29 +11,34 @@ interface SocialLink {
 
 const socialLinks: SocialLink[] = [
   {
-    name: "GitHub",
-    icon: ["fab", "github"],
-    url: "https://github.com/AgentFurb",
+    name: 'GitHub',
+    icon: ['fab', 'github'],
+    url: 'https://github.com/AgentFurb',
   },
   {
-    name: "Instagram",
-    icon: ["fab", "instagram"],
-    url: "https://www.instagram.com/Agent_Furb",
+    name: 'Instagram',
+    icon: ['fab', 'instagram'],
+    url: 'https://www.instagram.com/Agent_Furb',
   },
   {
-    name: "Letterboxd",
-    icon: ["fab", "letterboxd"],
-    url: "https://letterboxd.com/Agent_Furb",
+    name: 'Bluesky',
+    icon: ['fab', 'bluesky'],
+    url: 'https://bsky.app/profile/agentfurb.bsky.social',
   },
   {
-    name: "Goodreads",
-    icon: ["fab", "goodreads-g"],
-    url: "https://www.goodreads.com/user/show/109120240-agent-furb",
+    name: 'Letterboxd',
+    icon: ['fab', 'letterboxd'],
+    url: 'https://letterboxd.com/Agent_Furb',
   },
   {
-    name: "Twitter",
-    icon: ["fab", "twitter"],
-    url: "https://www.twitter.com/Agent_Furb",
+    name: 'Goodreads',
+    icon: ['fab', 'goodreads-g'],
+    url: 'https://www.goodreads.com/user/show/109120240-agent-furb',
+  },
+  {
+    name: 'Twitter',
+    icon: ['fab', 'twitter'],
+    url: 'https://www.twitter.com/Agent_Furb',
   },
 ];
 </script>
